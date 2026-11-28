@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>5Б-Банк</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,21 +14,19 @@
     }
     .hidden { display: none !important; }
     .screen {
-      max-width: 420px;
+      max-width: 430px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 16px 16px 100px;
       min-height: 100vh;
-      padding-bottom: 90px;
     }
-    h1 { font-size: 22px; margin-bottom: 6px; }
-    .subtitle { color: #64748b; font-size: 14px; margin-bottom: 20px; }
-    label {
-      display: block;
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 5px;
-    }
-    input, select {
+
+    /* Login */
+    .login-box { text-align: center; margin: 50px 0 30px; }
+    .login-box h1 { font-size: 26px; margin: 8px 0 4px; }
+    .subtitle { color: #64748b; font-size: 14px; }
+
+    label { display: block; font-size: 13px; color: #64748b; margin-bottom: 5px; }
+    input, select, textarea {
       width: 100%;
       padding: 13px 14px;
       border: 1.5px solid #e2e8f0;
@@ -54,14 +52,92 @@
       color: #0f172a;
     }
     .error { color: #dc2626; text-align: center; margin-top: 10px; font-size: 14px; }
-    .balance-card {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-      color: white;
-      border-radius: 20px;
-      padding: 22px;
-      margin: 16px 0 20px;
+
+    /* Cards carousel */
+    .cards-wrapper {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 10px 4px 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
     }
-    .balance-amount { font-size: 32px; font-weight: 700; margin: 4px 0 10px; }
+    .cards-wrapper::-webkit-scrollbar { display: none; }
+
+    .bank-card {
+      min-width: 290px;
+      height: 170px;
+      border-radius: 18px;
+      padding: 20px;
+      color: white;
+      position: relative;
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    }
+    .bank-card .card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .bank-card .card-number {
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin: 28px 0 12px;
+      font-weight: 500;
+    }
+    .bank-card .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .bank-card .card-name { font-size: 14px; font-weight: 600; }
+    .bank-card .card-balance { font-size: 20px; font-weight: 700; }
+
+    .add-card {
+      min-width: 290px;
+      height: 170px;
+      border-radius: 18px;
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .add-card .plus {
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 6px;
+      color: #94a3b8;
+    }
+
+    .balance-under {
+      text-align: center;
+      margin: -6px 0 18px;
+      font-size: 15px;
+      color: #64748b;
+    }
+    .balance-under strong {
+      display: block;
+      font-size: 26px;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .actions .btn { flex: 1; }
+
     .list-item {
       background: white;
       border-radius: 14px;
@@ -75,6 +151,7 @@
     .sub { font-size: 13px; color: #64748b; margin-top: 2px; }
     .plus { color: #059669; font-weight: 600; }
     .minus { color: #dc2626; font-weight: 600; }
+
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -83,8 +160,9 @@
       display: flex;
       justify-content: space-around;
       padding: 8px 0 14px;
-      max-width: 420px;
+      max-width: 430px;
       margin: 0 auto;
+      z-index: 50;
     }
     .nav-btn {
       background: none;
@@ -98,21 +176,43 @@
     }
     .nav-btn.active { color: #2563eb; font-weight: 600; }
     .nav-icon { font-size: 18px; }
+
     .admin-header {
       background: #0f172a;
       color: white;
       padding: 18px 20px;
-      margin: -20px -20px 20px;
+      margin: -16px -16px 20px;
       border-radius: 0 0 18px 18px;
     }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 20px 20px 0 0;
+      padding: 24px 20px 30px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { margin-bottom: 16px; font-size: 20px; }
   </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="login-screen" class="screen">
-  <div style="text-align:center; margin: 40px 0 28px">
-    <div style="font-size: 40px">🏦</div>
+  <div class="login-box">
+    <div style="font-size:42px">🏦</div>
     <h1>5Б-Банк</h1>
     <p class="subtitle">Вход в личный кабинет</p>
   </div>
@@ -132,29 +232,36 @@
 
 <!-- APP -->
 <div id="app" class="hidden">
+  <!-- HOME -->
   <div id="home-screen" class="screen">
-    <div style="display:flex; justify-content:space-between; align-items:center">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
       <div>
-        <div style="font-size:13px; color:#64748b">Добро пожаловать</div>
-        <div style="font-weight:700; font-size:17px" id="home-name"></div>
+        <div style="font-size:13px; color:#64748b">Здравствуйте</div>
+        <div style="font-weight:700; font-size:18px" id="home-name"></div>
       </div>
+      <button class="btn btn-outline" style="width:auto; padding:8px 12px; font-size:13px" onclick="showScreen('profile')">Профиль</button>
     </div>
 
-    <div class="balance-card">
-      <div style="opacity:0.85; font-size:14px">Доступно</div>
-      <div class="balance-amount" id="home-balance">0 ₽</div>
-      <div style="opacity:0.9; font-size:14px" id="home-phone"></div>
+    <!-- Карты -->
+    <div class="cards-wrapper" id="cards-wrapper">
+      <!-- карты рисуются через JS -->
     </div>
 
-    <div style="display:flex; gap:10px; margin-bottom:20px">
-      <button class="btn btn-primary" style="flex:1" onclick="showScreen('transfer')">Перевести</button>
-      <button class="btn btn-outline" style="flex:1" onclick="showScreen('history')">История</button>
+    <div class="balance-under">
+      Баланс карты
+      <strong id="home-balance">0 ₽</strong>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="showScreen('transfer')">Перевести</button>
+      <button class="btn btn-outline" onclick="showScreen('credit')">Кредит</button>
     </div>
 
     <h3 style="font-size:15px; margin-bottom:10px">Последние операции</h3>
     <div id="home-history"></div>
   </div>
 
+  <!-- TRANSFER -->
   <div id="transfer-screen" class="screen hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
       <h1>Перевод</h1>
@@ -173,6 +280,7 @@
     <button class="btn btn-primary" onclick="doTransfer()">Отправить</button>
   </div>
 
+  <!-- HISTORY -->
   <div id="history-screen" class="screen hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
       <h1>История</h1>
@@ -181,6 +289,30 @@
     <div id="full-history"></div>
   </div>
 
+  <!-- CREDIT -->
+  <div id="credit-screen" class="screen hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+      <h1>Кредит</h1>
+      <button class="btn btn-outline" style="width:auto; padding:7px 12px" onclick="showScreen('home')">←</button>
+    </div>
+
+    <div id="credit-status"></div>
+
+    <div id="credit-form">
+      <label>Сумма</label>
+      <input type="number" id="credit-amount" placeholder="Сколько нужно">
+
+      <label>Срок (дней)</label>
+      <input type="number" id="credit-days" value="14">
+
+      <label>Цель</label>
+      <input type="text" id="credit-purpose" placeholder="На что">
+
+      <button class="btn btn-primary" onclick="submitCredit()">Отправить заявку</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
   <div id="profile-screen" class="screen hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
       <h1>Профиль</h1>
@@ -194,14 +326,23 @@
       </div>
     </div>
 
-    <button class="btn btn-outline" style="margin-top:24px" onclick="logout()">Выйти</button>
+    <h3 style="margin:20px 0 10px; font-size:15px">Изменить данные</h3>
+    <label>Фамилия</label>
+    <input type="text" id="edit-last">
+    <label>Имя</label>
+    <input type="text" id="edit-first">
+    <label>Новый код (оставьте пустым, если не меняете)</label>
+    <input type="text" id="edit-code" placeholder="Новый код">
+    <button class="btn btn-primary" onclick="saveProfile()">Сохранить</button>
+
+    <button class="btn btn-outline" style="margin-top:20px" onclick="logout()">Выйти</button>
   </div>
 
   <div class="bottom-nav">
     <button class="nav-btn active" onclick="showScreen('home')"><span class="nav-icon">🏠</span>Главная</button>
     <button class="nav-btn" onclick="showScreen('transfer')"><span class="nav-icon">💸</span>Перевод</button>
     <button class="nav-btn" onclick="showScreen('history')"><span class="nav-icon">📋</span>История</button>
-    <button class="nav-btn" onclick="showScreen('profile')"><span class="nav-icon">👤</span>Профиль</button>
+    <button class="nav-btn" onclick="showScreen('credit')"><span class="nav-icon">💳</span>Кредит</button>
   </div>
 </div>
 
@@ -218,10 +359,36 @@
   <input type="text" id="new-code" placeholder="Код ученика">
   <button class="btn btn-success" onclick="addUser()">Создать счёт</button>
 
+  <h3 style="margin:24px 0 10px; font-size:15px">Заявки на кредит</h3>
+  <div id="admin-credits"></div>
+
   <h3 style="margin:24px 0 10px; font-size:15px">Все счета</h3>
   <div id="admin-users"></div>
 
   <button class="btn btn-outline" style="margin-top:24px" onclick="logoutAdmin()">Выйти</button>
+</div>
+
+<!-- Модалка нового счёта -->
+<div id="new-account-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <h2>Новый счёт и карта</h2>
+    <p style="color:#64748b; font-size:14px; margin-bottom:16px">Заполните данные для оформления</p>
+
+    <label>Тип карты</label>
+    <select id="new-card-type">
+      <option value="debit">Дебетовая</option>
+      <option value="credit">Кредитная</option>
+    </select>
+
+    <label>Желаемое имя на карте</label>
+    <input type="text" id="new-card-name" placeholder="IVAN IVANOV">
+
+    <label>Комментарий (необязательно)</label>
+    <input type="text" id="new-card-comment" placeholder="Для чего нужна карта">
+
+    <button class="btn btn-primary" onclick="createNewAccount()">Оформить</button>
+    <button class="btn btn-outline" style="margin-top:10px" onclick="closeNewAccountModal()">Отмена</button>
+  </div>
 </div>
 
 <script src="app.js"></script>
