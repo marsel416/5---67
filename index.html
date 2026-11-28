@@ -2,106 +2,90 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>5Б-Банк</title>
   <style>
-    :root {
-      --primary: #1a56db;
-      --primary-dark: #1e3a8a;
-      --success: #059669;
-      --danger: #dc2626;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #f1f5f9;
+      color: #0f172a;
       min-height: 100vh;
-      padding-bottom: 80px;
     }
     .hidden { display: none !important; }
-    .screen { min-height: 100vh; padding: 20px; max-width: 480px; margin: 0 auto; }
-    
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
+    .screen {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
     }
-    .header h1 { font-size: 22px; font-weight: 700; }
-    .avatar {
-      width: 42px; height: 42px;
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 600; font-size: 16px;
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .subtitle { color: #64748b; margin-bottom: 24px; font-size: 15px; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 6px;
+      font-weight: 500;
     }
-
-    .balance-card {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-      border-radius: 24px;
-      padding: 28px 24px;
-      color: white;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 40px rgba(30,58,138,0.25);
-    }
-    .balance-label { opacity: 0.85; font-size: 14px; margin-bottom: 6px; }
-    .balance-amount { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; }
-    .balance-phone { margin-top: 16px; font-size: 15px; opacity: 0.9; }
-
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-success { background: var(--success); color: white; }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-outline {
-      background: white;
-      border: 1.5px solid #e2e8f0;
-      color: var(--text);
-    }
-    .btn-group { display: flex; gap: 12px; margin: 20px 0; }
-    .btn-group .btn { flex: 1; }
-
     input, select, textarea {
       width: 100%;
-      padding: 16px;
+      padding: 14px 16px;
       border: 1.5px solid #e2e8f0;
       border-radius: 14px;
       font-size: 16px;
       margin-bottom: 14px;
       background: white;
     }
-    input:focus { outline: none; border-color: var(--primary); }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
-
+    input:focus { outline: none; border-color: #3b82f6; }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-success { background: #059669; color: white; }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .error {
+      color: #dc2626;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .balance-card {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      border-radius: 22px;
+      padding: 26px 22px;
+      margin: 20px 0;
+    }
+    .balance-label { opacity: 0.85; font-size: 14px; }
+    .balance-amount { font-size: 34px; font-weight: 700; margin: 6px 0; }
+    .balance-phone { opacity: 0.9; font-size: 15px; margin-top: 12px; }
     .list-item {
       background: white;
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .list-item .left { display: flex; flex-direction: column; gap: 2px; }
     .list-item .name { font-weight: 600; }
-    .list-item .sub { font-size: 13px; color: var(--muted); }
-    .amount-plus { color: var(--success); font-weight: 600; }
-    .amount-minus { color: var(--danger); font-weight: 600; }
-
+    .list-item .sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+    .plus { color: #059669; font-weight: 600; }
+    .minus { color: #dc2626; font-weight: 600; }
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -109,32 +93,31 @@
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-around;
-      padding: 10px 0 16px;
-      z-index: 50;
+      padding: 10px 0 18px;
+      max-width: 440px;
+      margin: 0 auto;
     }
-    .nav-item {
+    .nav-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #64748b;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--muted);
-      background: none;
-      border: none;
+      gap: 3px;
       cursor: pointer;
     }
-    .nav-item.active { color: var(--primary); font-weight: 600; }
-    .nav-icon { font-size: 22px; }
-
+    .nav-btn.active { color: #2563eb; font-weight: 600; }
+    .nav-icon { font-size: 20px; }
     #signature-pad {
-      border: 2px dashed #cbd5e1;
-      border-radius: 16px;
-      background: white;
       width: 100%;
-      height: 180px;
+      height: 160px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: white;
       touch-action: none;
     }
-
     .toast {
       position: fixed;
       top: 20px;
@@ -142,435 +125,564 @@
       transform: translateX(-50%);
       background: #0f172a;
       color: white;
-      padding: 14px 24px;
-      border-radius: 14px;
+      padding: 12px 22px;
+      border-radius: 12px;
       font-size: 14px;
-      z-index: 1000;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: none;
     }
-
     .admin-header {
       background: #0f172a;
       color: white;
-      padding: 20px;
-      border-radius: 0 0 24px 24px;
+      padding: 22px 20px;
       margin: -20px -20px 24px;
+      border-radius: 0 0 20px 20px;
     }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN -->
-  <div id="login-screen" class="screen">
-    <div style="text-align:center;margin-top:40px;margin-bottom:40px">
-      <div style="font-size:40px;margin-bottom:8px">🏦</div>
-      <h1 style="font-size:28px">5Б-Банк</h1>
-      <p style="color:var(--muted);margin-top:8px">Вход в личный кабинет</p>
-    </div>
-
-    <label>Фамилия</label>
-    <input type="text" id="login-lastname" placeholder="Иванов" autocomplete="off">
-
-    <label>Имя</label>
-    <input type="text" id="login-firstname" placeholder="Иван" autocomplete="off">
-
-    <label>Персональный код</label>
-    <input type="password" id="login-code" placeholder="Ваш код" maxlength="20">
-
-    <button class="btn btn-primary" onclick="doLogin()" style="margin-top:10px">Войти</button>
-    <p id="login-error" style="color:var(--danger);text-align:center;margin-top:16px;font-size:14px" class="hidden"></p>
+<!-- LOGIN -->
+<div id="login-screen" class="screen">
+  <div style="text-align:center;margin:40px 0 30px">
+    <div style="font-size:42px">🏦</div>
+    <h1>5Б-Банк</h1>
+    <p class="subtitle">Вход в личный кабинет</p>
   </div>
 
-  <!-- APP -->
-  <div id="app" class="hidden">
+  <label>Фамилия</label>
+  <input type="text" id="login-last" placeholder="Иванов">
 
-    <div id="home-screen" class="screen">
-      <div class="header">
-        <div>
-          <div style="font-size:13px;color:var(--muted)">Добро пожаловать</div>
-          <div style="font-weight:700;font-size:18px" id="home-name"></div>
-        </div>
-        <div class="avatar" id="home-avatar"></div>
+  <label>Имя</label>
+  <input type="text" id="login-first" placeholder="Иван">
+
+  <label>Персональный код</label>
+  <input type="password" id="login-code" placeholder="Ваш код">
+
+  <button class="btn btn-primary" onclick="doLogin()">Войти</button>
+  <div id="login-error" class="error hidden"></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <!-- HOME -->
+  <div id="home-screen" class="screen">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:13px;color:#64748b">Добро пожаловать</div>
+        <div style="font-weight:700;font-size:18px" id="home-name"></div>
       </div>
-
-      <div class="balance-card">
-        <div class="balance-label">Доступно</div>
-        <div class="balance-amount" id="home-balance">0 ₽</div>
-        <div class="balance-phone" id="home-phone"></div>
-      </div>
-
-      <div class="btn-group">
-        <button class="btn btn-primary" onclick="showScreen('transfer')">Перевести</button>
-        <button class="btn btn-outline" onclick="showScreen('credit')">Кредит</button>
-      </div>
-
-      <h3 style="margin:24px 0 12px;font-size:16px">Последние операции</h3>
-      <div id="home-history"></div>
+      <div style="width:42px;height:42px;background:#2563eb;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600" id="home-avatar"></div>
     </div>
 
-    <div id="transfer-screen" class="screen hidden">
-      <div class="header">
-        <h1>Перевод</h1>
-        <button class="btn btn-outline" style="width:auto;padding:8px 16px" onclick="showScreen('home')">←</button>
-      </div>
+    <div class="balance-card">
+      <div class="balance-label">Доступно</div>
+      <div class="balance-amount" id="home-balance">0 ₽</div>
+      <div class="balance-phone" id="home-phone"></div>
+    </div>
 
-      <label>Получатель (имя или номер)</label>
-      <input type="text" id="transfer-search" placeholder="Начните вводить..." oninput="filterUsers()">
-      <div id="transfer-users" style="max-height:200px;overflow-y:auto;margin-bottom:16px"></div>
+    <div style="display:flex;gap:12px;margin-bottom:24px">
+      <button class="btn btn-primary" style="flex:1" onclick="showScreen('transfer')">Перевести</button>
+      <button class="btn btn-outline" style="flex:1" onclick="showScreen('credit')">Кредит</button>
+    </div>
 
+    <h3 style="margin-bottom:12px;font-size:16px">Последние операции</h3>
+    <div id="home-history"></div>
+  </div>
+
+  <!-- TRANSFER -->
+  <div id="transfer-screen" class="screen hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1>Перевод</h1>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px" onclick="showScreen('home')">←</button>
+    </div>
+
+    <label>Получатель</label>
+    <input type="text" id="transfer-search" placeholder="Имя или номер" oninput="filterUsers()">
+    <div id="transfer-list" style="max-height:180px;overflow-y:auto;margin-bottom:12px"></div>
+
+    <label>Сумма</label>
+    <input type="number" id="transfer-amount" placeholder="0">
+
+    <label>Комментарий</label>
+    <input type="text" id="transfer-comment" placeholder="За что">
+
+    <button class="btn btn-primary" onclick="doTransfer()">Отправить</button>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history-screen" class="screen hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1>История</h1>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px" onclick="showScreen('home')">←</button>
+    </div>
+    <div id="full-history"></div>
+  </div>
+
+  <!-- CREDIT -->
+  <div id="credit-screen" class="screen hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1>Кредит</h1>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px" onclick="showScreen('home')">←</button>
+    </div>
+
+    <div id="credit-status"></div>
+
+    <div id="credit-form">
       <label>Сумма</label>
-      <input type="number" id="transfer-amount" placeholder="0">
+      <input type="number" id="credit-amount" placeholder="Сколько нужно">
 
-      <label>Комментарий</label>
-      <input type="text" id="transfer-comment" placeholder="За что">
+      <label>Срок (дней)</label>
+      <input type="number" id="credit-days" value="14">
 
-      <button class="btn btn-primary" onclick="doTransfer()">Отправить</button>
-    </div>
+      <label>Цель</label>
+      <input type="text" id="credit-purpose" placeholder="На что">
 
-    <div id="history-screen" class="screen hidden">
-      <div class="header">
-        <h1>История</h1>
-        <button class="btn btn-outline" style="width:auto;padding:8px 16px" onclick="showScreen('home')">←</button>
-      </div>
-      <div id="full-history"></div>
-    </div>
+      <label style="margin-top:8px">Подпись (рисуйте пальцем)</label>
+      <canvas id="signature-pad"></canvas>
+      <button class="btn btn-outline" style="margin-top:8px" onclick="clearSignature()">Очистить</button>
 
-    <div id="credit-screen" class="screen hidden">
-      <div class="header">
-        <h1>Кредит</h1>
-        <button class="btn btn-outline" style="width:auto;padding:8px 16px" onclick="showScreen('home')">←</button>
-      </div>
-
-      <div id="credit-status"></div>
-
-      <div id="credit-form">
-        <label>Сумма кредита</label>
-        <input type="number" id="credit-amount" placeholder="Сколько нужно">
-
-        <label>Срок (дней)</label>
-        <input type="number" id="credit-days" placeholder="14" value="14">
-
-        <label>Цель</label>
-        <input type="text" id="credit-purpose" placeholder="На что">
-
-        <label style="margin-top:16px">Ваша подпись (рисуйте пальцем)</label>
-        <canvas id="signature-pad"></canvas>
-        <button class="btn btn-outline" style="margin-top:8px" onclick="clearSignature()">Очистить подпись</button>
-
-        <button class="btn btn-primary" style="margin-top:20px" onclick="submitCredit()">Отправить заявку</button>
-      </div>
-    </div>
-
-    <div id="profile-screen" class="screen hidden">
-      <div class="header">
-        <h1>Профиль</h1>
-        <button class="btn btn-outline" style="width:auto;padding:8px 16px" onclick="showScreen('home')">←</button>
-      </div>
-
-      <div class="list-item">
-        <div class="left">
-          <div class="name" id="profile-fullname"></div>
-          <div class="sub" id="profile-phone"></div>
-        </div>
-      </div>
-
-      <div id="profile-credit-info" style="margin-top:20px"></div>
-
-      <button class="btn btn-outline" style="margin-top:30px" onclick="logout()">Выйти</button>
-    </div>
-
-    <div class="bottom-nav">
-      <button class="nav-item active" onclick="showScreen('home')">
-        <span class="nav-icon">🏠</span>Главная
-      </button>
-      <button class="nav-item" onclick="showScreen('transfer')">
-        <span class="nav-icon">💸</span>Перевод
-      </button>
-      <button class="nav-item" onclick="showScreen('history')">
-        <span class="nav-icon">📋</span>История
-      </button>
-      <button class="nav-item" onclick="showScreen('profile')">
-        <span class="nav-icon">👤</span>Профиль
-      </button>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="submitCredit()">Отправить заявку</button>
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
-  <div id="admin-panel" class="screen hidden">
-    <div class="admin-header">
-      <h1>Админ 5Б-Банк</h1>
-      <p style="opacity:0.8;font-size:14px;margin-top:4px">Полное управление</p>
+  <!-- PROFILE -->
+  <div id="profile-screen" class="screen hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1>Профиль</h1>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px" onclick="showScreen('home')">←</button>
     </div>
 
-    <h3 style="margin-bottom:12px">Добавить пользователя</h3>
-    <input type="text" id="new-lastname" placeholder="Фамилия">
-    <input type="text" id="new-firstname" placeholder="Имя">
-    <input type="text" id="new-code" placeholder="Код, который придумал ученик">
-    <button class="btn btn-success" onclick="addUser()">Создать счёт</button>
+    <div class="list-item">
+      <div>
+        <div class="name" id="profile-name"></div>
+        <div class="sub" id="profile-phone"></div>
+      </div>
+    </div>
 
-    <h3 style="margin:28px 0 12px">Заявки на кредит</h3>
-    <div id="admin-credits"></div>
-
-    <h3 style="margin:28px 0 12px">Все счета</h3>
-    <div id="admin-users"></div>
-
-    <button class="btn btn-outline" style="margin-top:30px" onclick="logoutAdmin()">Выйти из админки</button>
+    <button class="btn btn-outline" style="margin-top:30px" onclick="logout()">Выйти</button>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" onclick="showScreen('home')"><span class="nav-icon">🏠</span>Главная</button>
+    <button class="nav-btn" onclick="showScreen('transfer')"><span class="nav-icon">💸</span>Перевод</button>
+    <button class="nav-btn" onclick="showScreen('history')"><span class="nav-icon">📋</span>История</button>
+    <button class="nav-btn" onclick="showScreen('profile')"><span class="nav-icon">👤</span>Профиль</button>
+  </div>
+</div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<!-- ADMIN -->
+<div id="admin-panel" class="screen hidden">
+  <div class="admin-header">
+    <h1>Админ-панель</h1>
+    <p style="opacity:0.8;font-size:14px;margin-top:4px">5Б-Банк</p>
+  </div>
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDywAw6JXoT6ZvUQjsCR-f7cQDf72RWS78",
-      authDomain: "b-bank-8801e.firebaseapp.com",
-      databaseURL: "https://b-bank-8801e-default-rtdb.firebaseio.com",
-      projectId: "b-bank-8801e",
-      storageBucket: "b-bank-8801e.firebasestorage.app",
-      messagingSenderId: "82893126784",
-      appId: "1:82893126784:web:a3dfb5932dce1dd11eba65"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    const usersRef = db.ref('users');
-    const creditsRef = db.ref('credits');
+  <h3 style="margin-bottom:12px">Добавить пользователя</h3>
+  <input type="text" id="new-last" placeholder="Фамилия">
+  <input type="text" id="new-first" placeholder="Имя">
+  <input type="text" id="new-code" placeholder="Код ученика">
+  <button class="btn btn-success" onclick="addUser()">Создать счёт</button>
 
-    let currentUser = null;
-    let allUsers = {};
-    let nextPhone = 689367;
-    let selectedTransferId = null;
+  <h3 style="margin:28px 0 12px">Заявки на кредит</h3>
+  <div id="admin-credits"></div>
 
-    usersRef.on('value', snap => {
-      allUsers = snap.val() || {};
-      Object.values(allUsers).forEach(u => {
-        if (u.phone) {
-          const num = parseInt(u.phone.replace('+','') );
-          if (num >= nextPhone) nextPhone = num + 1;
-        }
-      });
-      if (currentUser && allUsers[currentUser.id]) {
-        currentUser = { id: currentUser.id, ...allUsers[currentUser.id] };
-        renderHome();
-        renderProfile();
-      }
-      if (!document.getElementById('admin-panel').classList.contains('hidden')) {
-        renderAdmin();
+  <h3 style="margin:28px 0 12px">Все счета</h3>
+  <div id="admin-users"></div>
+
+  <button class="btn btn-outline" style="margin-top:30px" onclick="logoutAdmin()">Выйти</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDywAw6JXoT6ZvUQjsCR-f7cQDf72RWS78",
+    authDomain: "b-bank-8801e.firebaseapp.com",
+    databaseURL: "https://b-bank-8801e-default-rtdb.firebaseio.com",
+    projectId: "b-bank-8801e",
+    storageBucket: "b-bank-8801e.firebasestorage.app",
+    messagingSenderId: "82893126784",
+    appId: "1:82893126784:web:a3dfb5932dce1dd11eba65"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const usersRef = db.ref('users');
+  const creditsRef = db.ref('credits');
+
+  let currentUser = null;
+  let allUsers = {};
+  let nextPhone = 689367;
+  let selectedId = null;
+
+  usersRef.on('value', snap => {
+    allUsers = snap.val() || {};
+    Object.values(allUsers).forEach(u => {
+      if (u.phone) {
+        const n = parseInt(u.phone.replace('+',''));
+        if (n >= nextPhone) nextPhone = n + 1;
       }
     });
+    if (currentUser && allUsers[currentUser.id]) {
+      currentUser = { id: currentUser.id, ...allUsers[currentUser.id] };
+      renderHome();
+    }
+    if (!document.getElementById('admin-panel').classList.contains('hidden')) {
+      renderAdmin();
+    }
+  });
 
-    // ========== ИСПРАВЛЕННЫЙ ВХОД ==========
-    function doLogin() {
-      const last = document.getElementById('login-lastname').value.trim().toLowerCase();
-      const first = document.getElementById('login-firstname').value.trim();
-      const code = document.getElementById('login-code').value.trim();
-      const err = document.getElementById('login-error');
+  function doLogin() {
+    const last = document.getElementById('login-last').value.trim().toLowerCase();
+    const first = document.getElementById('login-first').value.trim();
+    const code = document.getElementById('login-code').value.trim();
+    const err = document.getElementById('login-error');
 
-      err.classList.add('hidden');
+    err.classList.add('hidden');
 
-      if (!last || !code) {
-        err.textContent = 'Введите фамилию и код';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      // ВХОД АДМИНА
-      if (last === 'admin' && code === '9876543210') {
-        document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        renderAdmin();
-        showToast('Добро пожаловать в админ-панель');
-        return;
-      }
-
-      // ОБЫЧНЫЙ ВХОД
-      if (!first) {
-        err.textContent = 'Введите имя';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      let found = null;
-      for (let id in allUsers) {
-        const u = allUsers[id];
-        if (u.lastName.toLowerCase() === last &&
-            u.firstName.toLowerCase() === first.toLowerCase() &&
-            u.code === code) {
-          found = { id, ...u };
-          break;
-        }
-      }
-
-      if (found) {
-        currentUser = found;
-        document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('app').classList.remove('hidden');
-        showScreen('home');
-        showToast('Добро пожаловать, ' + found.firstName + '!');
-      } else {
-        err.textContent = 'Неверные данные. Проверьте фамилию, имя и код';
-        err.classList.remove('hidden');
-      }
+    if (!last || !code) {
+      err.textContent = 'Введите фамилию и код';
+      err.classList.remove('hidden');
+      return;
     }
 
-    function showScreen(name) {
-      ['home','transfer','history','credit','profile'].forEach(s => {
-        document.getElementById(s + '-screen').classList.add('hidden');
-      });
-      document.getElementById(name + '-screen').classList.remove('hidden');
-
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      if (name === 'home') document.querySelectorAll('.nav-item')[0].classList.add('active');
-      if (name === 'transfer') document.querySelectorAll('.nav-item')[1].classList.add('active');
-      if (name === 'history') document.querySelectorAll('.nav-item')[2].classList.add('active');
-      if (name === 'profile') document.querySelectorAll('.nav-item')[3].classList.add('active');
-
-      if (name === 'home') renderHome();
-      if (name === 'transfer') renderTransferUsers();
-      if (name === 'history') renderFullHistory();
-      if (name === 'credit') renderCreditStatus();
-      if (name === 'profile') renderProfile();
+    // Админ
+    if (last === 'admin' && code === '9876543210') {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      renderAdmin();
+      showToast('Вход в админ-панель');
+      return;
     }
 
-    function renderHome() {
-      if (!currentUser) return;
-      document.getElementById('home-name').textContent = currentUser.firstName + ' ' + currentUser.lastName;
-      document.getElementById('home-avatar').textContent = (currentUser.firstName[0] || '') + (currentUser.lastName[0] || '');
-      document.getElementById('home-balance').textContent = (currentUser.balance || 0).toLocaleString('ru') + ' ₽';
-      document.getElementById('home-phone').textContent = currentUser.phone || '';
-
-      const hist = (currentUser.history || []).slice().reverse().slice(0, 5);
-      const box = document.getElementById('home-history');
-      if (hist.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">Пока нет операций</p>';
-        return;
-      }
-      box.innerHTML = hist.map(h => `
-        <div class="list-item">
-          <div class="left">
-            <div class="name">${h.comment || 'Операция'}</div>
-            <div class="sub">${h.date}</div>
-          </div>
-          <div class="${h.amount > 0 ? 'amount-plus' : 'amount-minus'}">
-            \( {h.amount > 0 ? '+' : ''} \){h.amount} ₽
-          </div>
-        </div>
-      `).join('');
+    if (!first) {
+      err.textContent = 'Введите имя';
+      err.classList.remove('hidden');
+      return;
     }
 
-    function renderFullHistory() {
-      const hist = (currentUser.history || []).slice().reverse();
-      const box = document.getElementById('full-history');
-      if (hist.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">История пуста</p>';
-        return;
-      }
-      box.innerHTML = hist.map(h => `
-        <div class="list-item">
-          <div class="left">
-            <div class="name">${h.comment || 'Операция'}</div>
-            <div class="sub">${h.date}</div>
-          </div>
-          <div class="${h.amount > 0 ? 'amount-plus' : 'amount-minus'}">
-            \( {h.amount > 0 ? '+' : ''} \){h.amount} ₽
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderTransferUsers(filter = '') {
-      const box = document.getElementById('transfer-users');
-      const list = Object.entries(allUsers)
-        .filter(([id, u]) => id !== currentUser.id)
-        .filter(([id, u]) => {
-          if (!filter) return true;
-          const q = filter.toLowerCase();
-          return (u.firstName + ' ' + u.lastName).toLowerCase().includes(q) ||
-                 (u.phone || '').includes(q);
-        });
-
-      if (list.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted);text-align:center">Никого не найдено</p>';
-        return;
-      }
-      box.innerHTML = list.map(([id, u]) => `
-        <div class="list-item" style="cursor:pointer" onclick="selectUser('${id}')">
-          <div class="left">
-            <div class="name">${u.firstName} ${u.lastName}</div>
-            <div class="sub">${u.phone}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterUsers() {
-      renderTransferUsers(document.getElementById('transfer-search').value);
-    }
-
-    function selectUser(id) {
-      selectedTransferId = id;
+    let found = null;
+    for (let id in allUsers) {
       const u = allUsers[id];
-      document.getElementById('transfer-search').value = u.firstName + ' ' + u.lastName + ' (' + u.phone + ')';
-      document.getElementById('transfer-users').innerHTML = '';
+      if (u.lastName.toLowerCase() === last &&
+          u.firstName.toLowerCase() === first.toLowerCase() &&
+          u.code === code) {
+        found = { id, ...u };
+        break;
+      }
     }
 
-    function doTransfer() {
-      const amount = parseInt(document.getElementById('transfer-amount').value);
-      const comment = document.getElementById('transfer-comment').value.trim() || 'Перевод';
-
-      if (!selectedTransferId || !amount || amount <= 0) {
-        return showToast('Выберите получателя и сумму');
-      }
-      if ((currentUser.balance || 0) < amount) {
-        return showToast('Недостаточно средств');
-      }
-
-      const fromHist = currentUser.history || [];
-      fromHist.push({
-        amount: -amount,
-        comment: `Перевод → ${allUsers[selectedTransferId].firstName}`,
-        date: new Date().toLocaleString('ru-RU')
-      });
-      usersRef.child(currentUser.id).update({
-        balance: (currentUser.balance || 0) - amount,
-        history: fromHist
-      });
-
-      const toUser = allUsers[selectedTransferId];
-      const toHist = toUser.history || [];
-      toHist.push({
-        amount: amount,
-        comment: `Перевод от ${currentUser.firstName}`,
-        date: new Date().toLocaleString('ru-RU')
-      });
-      usersRef.child(selectedTransferId).update({
-        balance: (toUser.balance || 0) + amount,
-        history: toHist
-      });
-
-      showToast('Перевод выполнен!');
-      document.getElementById('transfer-amount').value = '';
-      document.getElementById('transfer-comment').value = '';
-      document.getElementById('transfer-search').value = '';
-      selectedTransferId = null;
+    if (found) {
+      currentUser = found;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
       showScreen('home');
+      showToast('Добро пожаловать, ' + found.firstName);
+    } else {
+      err.textContent = 'Неверные данные';
+      err.classList.remove('hidden');
+    }
+  }
+
+  function showScreen(name) {
+    ['home','transfer','history','credit','profile'].forEach(s => {
+      document.getElementById(s + '-screen').classList.add('hidden');
+    });
+    document.getElementById(name + '-screen').classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const map = { home: 0, transfer: 1, history: 2, profile: 3 };
+    if (map[name] !== undefined) {
+      document.querySelectorAll('.nav-btn')[map[name]].classList.add('active');
     }
 
-    // Signature
-    let canvas, ctx, drawing = false;
-    function initSignature() {
-      canvas = document.getElementById('signature-pad');
-      if (!canvas) return;
-      ctx = canvas.getContext('2d');
-      canvas.width = canvas.offsetWidth;
-      canvas.height = 180;
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = 'round';
+    if (name === 'home') renderHome();
+    if (name === 'transfer') filterUsers();
+    if (name === 'history') renderHistory();
+    if (name === 'credit') renderCredit();
+    if (name === 'profile') renderProfile();
+  }
 
-      canvas.onmousedown = (e) => startDraw(e);
-      canvas.onmousemove = (e) => draw(e);
-      canvas.onmouseup = stopDraw;
-      canvas.onmouseout = stopDraw;
-      canvas.ontouchstart = (e) => { e.preventDefault(); startDraw(e.touches[0]); };
+  function renderHome() {
+    if (!currentUser) return;
+    document.getElementById('home-name').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+    document.getElementById('home-avatar').textContent = (currentUser.firstName[0]||'') + (currentUser.lastName[0]||'');
+    document.getElementById('home-balance').textContent = (currentUser.balance || 0).toLocaleString('ru') + ' ₽';
+    document.getElementById('home-phone').textContent = currentUser.phone || '';
+
+    const hist = (currentUser.history || []).slice().reverse().slice(0, 6);
+    const box = document.getElementById('home-history');
+    if (!hist.length) {
+      box.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px">Нет операций</p>';
+      return;
+    }
+    box.innerHTML = hist.map(h => `
+      <div class="list-item">
+        <div>
+          <div class="name">${h.comment || 'Операция'}</div>
+          <div class="sub">${h.date}</div>
+        </div>
+        <div class="\( {h.amount > 0 ? 'plus' : 'minus'}"> \){h.amount > 0 ? '+' : ''}${h.amount} ₽</div>
+      </div>
+    `).join('');
+  }
+
+  function renderHistory() {
+    const hist = (currentUser.history || []).slice().reverse();
+    const box = document.getElementById('full-history');
+    if (!hist.length) {
+      box.innerHTML = '<p style="text-align:center;color:#64748b;padding:40px">История пуста</p>';
+      return;
+    }
+    box.innerHTML = hist.map(h => `
+      <div class="list-item">
+        <div>
+          <div class="name">${h.comment || 'Операция'}</div>
+          <div class="sub">${h.date}</div>
+        </div>
+        <div class="\( {h.amount > 0 ? 'plus' : 'minus'}"> \){h.amount > 0 ? '+' : ''}${h.amount} ₽</div>
+      </div>
+    `).join('');
+  }
+
+  function filterUsers() {
+    const q = document.getElementById('transfer-search').value.toLowerCase();
+    const box = document.getElementById('transfer-list');
+    const list = Object.entries(allUsers)
+      .filter(([id]) => id !== currentUser.id)
+      .filter(([id, u]) => {
+        if (!q) return true;
+        return (u.firstName + ' ' + u.lastName).toLowerCase().includes(q) || (u.phone||'').includes(q);
+      });
+
+    box.innerHTML = list.map(([id, u]) => `
+      <div class="list-item" style="cursor:pointer" onclick="selectUser('${id}')">
+        <div>
+          <div class="name">${u.firstName} ${u.lastName}</div>
+          <div class="sub">${u.phone}</div>
+        </div>
+      </div>
+    `).join('') || '<p style="text-align:center;color:#64748b">Никого не найдено</p>';
+  }
+
+  function selectUser(id) {
+    selectedId = id;
+    const u = allUsers[id];
+    document.getElementById('transfer-search').value = u.firstName + ' ' + u.lastName;
+    document.getElementById('transfer-list').innerHTML = '';
+  }
+
+  function doTransfer() {
+    const amount = parseInt(document.getElementById('transfer-amount').value);
+    const comment = document.getElementById('transfer-comment').value.trim() || 'Перевод';
+
+    if (!selectedId || !amount || amount <= 0) return showToast('Выберите получателя и сумму');
+    if ((currentUser.balance || 0) < amount) return showToast('Недостаточно средств');
+
+    const fromHist = currentUser.history || [];
+    fromHist.push({ amount: -amount, comment: 'Перевод → ' + allUsers[selectedId].firstName, date: new Date().toLocaleString('ru-RU') });
+    usersRef.child(currentUser.id).update({ balance: (currentUser.balance||0) - amount, history: fromHist });
+
+    const to = allUsers[selectedId];
+    const toHist = to.history || [];
+    toHist.push({ amount: amount, comment: 'Перевод от ' + currentUser.firstName, date: new Date().toLocaleString('ru-RU') });
+    usersRef.child(selectedId).update({ balance: (to.balance||0) + amount, history: toHist });
+
+    showToast('Перевод выполнен');
+    document.getElementById('transfer-amount').value = '';
+    document.getElementById('transfer-comment').value = '';
+    document.getElementById('transfer-search').value = '';
+    selectedId = null;
+    showScreen('home');
+  }
+
+  // Signature
+  let canvas, ctx, drawing = false;
+  function initSignature() {
+    canvas = document.getElementById('signature-pad');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 160;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+
+    const getPos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    };
+
+    canvas.onmousedown = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    canvas.onmousemove = e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    canvas.onmouseup = () => drawing = false;
+    canvas.onmouseout = () => drawing = false;
+
+    canvas.ontouchstart = e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    canvas.ontouchmove = e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    canvas.ontouchend = () => drawing = false;
+  }
+
+  function clearSignature() {
+    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function submitCredit() {
+    const amount = parseInt(document.getElementById('credit-amount').value);
+    const days = parseInt(document.getElementById('credit-days').value) || 14;
+    const purpose = document.getElementById('credit-purpose').value.trim();
+    if (!amount || !purpose) return showToast('Заполните поля');
+
+    creditsRef.push({
+      userId: currentUser.id,
+      userName: currentUser.firstName + ' ' + currentUser.lastName,
+      amount, days, purpose,
+      signature: canvas.toDataURL(),
+      status: 'pending',
+      created: Date.now()
+    });
+    showToast('Заявка отправлена');
+    document.getElementById('credit-amount').value = '';
+    document.getElementById('credit-purpose').value = '';
+    clearSignature();
+    renderCredit();
+  }
+
+  function renderCredit() {
+    const box = document.getElementById('credit-status');
+    const form = document.getElementById('credit-form');
+    creditsRef.once('value', snap => {
+      const all = snap.val() || {};
+      const my = Object.entries(all).filter(([id,c]) => c.userId === currentUser.id);
+      const pending = my.find(([id,c]) => c.status === 'pending');
+      const active = my.find(([id,c]) => c.status === 'approved');
+
+      if (pending) {
+        form.classList.add('hidden');
+        box.innerHTML = `<div class="list-item"><div><div class="name">Заявка на рассмотрении</div><div class="sub">${pending[1].amount} ₽ • ${pending[1].days} дн.</div></div></div>`;
+      } else if (active) {
+        form.classList.add('hidden');
+        box.innerHTML = `<div class="list-item" style="flex-direction:column;align-items:flex-start"><div class="name">Кредит: ${active[1].amount} ₽</div><div class="sub">Срок \( {active[1].days} дней</div> \){active[1].contract ? `<div style="margin-top:10px;font-size:13px">${active[1].contract}</div>` : ''}</div>`;
+      } else {
+        form.classList.remove('hidden');
+        box.innerHTML = '';
+        setTimeout(initSignature, 100);
+      }
+    });
+  }
+
+  function renderProfile() {
+    document.getElementById('profile-name').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+    document.getElementById('profile-phone').textContent = currentUser.phone || '';
+  }
+
+  function addUser() {
+    const last = document.getElementById('new-last').value.trim();
+    const first = document.getElementById('new-first').value.trim();
+    const code = document.getElementById('new-code').value.trim();
+    if (!last || !first || !code) return showToast('Заполните все поля');
+
+    const phone = '+' + nextPhone;
+    nextPhone++;
+    const id = usersRef.push().key;
+    usersRef.child(id).set({
+      firstName: first,
+      lastName: last,
+      code: code,
+      phone: phone,
+      balance: 0,
+      history: [],
+      created: Date.now()
+    });
+    document.getElementById('new-last').value = '';
+    document.getElementById('new-first').value = '';
+    document.getElementById('new-code').value = '';
+    showToast('Счёт создан: ' + phone);
+  }
+
+  function renderAdmin() {
+    const box = document.getElementById('admin-users');
+    const list = Object.entries(allUsers);
+    box.innerHTML = list.length ? list.map(([id,u]) => `
+      <div class="list-item">
+        <div>
+          <div class="name">${u.firstName} ${u.lastName}</div>
+          <div class="sub">${u.phone} • код: ${u.code}</div>
+        </div>
+        <div style="font-weight:600">${u.balance||0} ₽</div>
+      </div>
+    `).join('') : '<p style="color:#64748b">Нет пользователей</p>';
+
+    creditsRef.once('value', snap => {
+      const all = snap.val() || {};
+      const pending = Object.entries(all).filter(([id,c]) => c.status === 'pending');
+      const cbox = document.getElementById('admin-credits');
+      if (!pending.length) {
+        cbox.innerHTML = '<p style="color:#64748b">Нет заявок</p>';
+        return;
+      }
+      cbox.innerHTML = pending.map(([id,c]) => `
+        <div class="list-item" style="flex-direction:column;align-items:flex-start">
+          <div class="name">${c.userName}</div>
+          <div class="sub">${c.amount} ₽ • ${c.days} дн. • ${c.purpose}</div>
+          <img src="${c.signature}" style="max-width:100%;margin:10px 0;border-radius:8px;border:1px solid #e2e8f0">
+          <textarea id="contract-${id}" placeholder="Текст договора" style="width:100%;height:70px;margin-bottom:8px"></textarea>
+          <div style="display:flex;gap:8px;width:100%">
+            <button class="btn btn-success" style="flex:1" onclick="approveCredit('${id}')">Одобрить</button>
+            <button class="btn btn-danger" style="flex:1" onclick="rejectCredit('${id}')">Отклонить</button>
+          </div>
+        </div>
+      `).join('');
+    });
+  }
+
+  function approveCredit(id) {
+    creditsRef.child(id).once('value', snap => {
+      const c = snap.val();
+      const contract = document.getElementById('contract-'+id)?.value || 'Договор одобрен';
+      creditsRef.child(id).update({ status: 'approved', contract });
+      const u = allUsers[c.userId];
+      const hist = u.history || [];
+      hist.push({ amount: c.amount, comment: 'Кредит одобрен', date: new Date().toLocaleString('ru-RU') });
+      usersRef.child(c.userId).update({ balance: (u.balance||0) + c.amount, history: hist });
+      showToast('Кредит одобрен');
+      renderAdmin();
+    });
+  }
+
+  function rejectCredit(id) {
+    creditsRef.child(id).update({ status: 'rejected' });
+    showToast('Отклонено');
+    renderAdmin();
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+
+  function logoutAdmin() {
+    document.getElementById('admin-panel').classList.add('hidden');
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  document.getElementById('login-code').addEventListener('keypress', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>
